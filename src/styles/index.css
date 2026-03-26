@@ -1,0 +1,164 @@
+@import 'tailwindcss';
+
+/* Premium clinical SaaS tokens + autonomous “ops” accent */
+@theme {
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Instrument Serif', ui-serif, Georgia, serif;
+
+  --color-surface-0: #f3f6fb;
+  --color-surface-1: #ffffff;
+  --color-surface-2: #e8eef6;
+  --color-ink-900: #070b14;
+  --color-ink-700: #334155;
+  --color-ink-500: #64748b;
+  --color-ink-400: #94a3b8;
+  --color-border: #e2e8f0;
+  --color-border-strong: #c7d2e0;
+
+  --color-clinical-700: #0a5c66;
+  --color-clinical-600: #0d7a87;
+  --color-clinical-500: #12a0b3;
+  --color-clinical-100: #d3f4f8;
+
+  --color-urgent-600: #b45309;
+  --color-urgent-100: #fff7ed;
+
+  --color-emergency-700: #991b1b;
+  --color-emergency-100: #fef2f2;
+
+  --color-confidence-high: #059669;
+  --color-confidence-mid: #d97706;
+  --color-confidence-low: #64748b;
+
+  --color-dock-bg: rgb(8 12 24 / 0.92);
+  --color-mesh-1: #c8eef2;
+  --color-mesh-2: #dbe4ff;
+  --color-mesh-3: #fdf4ff;
+
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 12px 40px rgb(15 23 42 / 0.07);
+  --shadow-nav: 0 1px 0 rgb(15 23 42 / 0.05);
+  --shadow-dock: 0 25px 80px rgb(0 0 0 / 0.35), 0 0 0 1px rgb(255 255 255 / 0.06) inset;
+  --shadow-glow: 0 0 0 1px rgb(20 184 166 / 0.12), 0 16px 48px rgb(13 148 136 / 0.12);
+  --shadow-btn: 0 8px 24px rgb(13 122 135 / 0.35);
+
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+}
+
+@keyframes ao-ping {
+  75%,
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+@keyframes ao-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes ao-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes ao-gradient {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@layer utilities {
+  .animate-ao-ping {
+    animation: ao-ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  .animate-ao-float {
+    animation: ao-float 7s ease-in-out infinite;
+  }
+
+  .animate-ao-gradient {
+    animation: ao-gradient 10s ease-in-out infinite;
+  }
+
+  .ao-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(255 255 255 / 0.2) transparent;
+  }
+
+  .ao-mesh-bg {
+    background-color: var(--color-surface-0);
+    background-image:
+      radial-gradient(ellipse 120% 80% at 0% -20%, var(--color-mesh-1), transparent 50%),
+      radial-gradient(ellipse 90% 70% at 100% 0%, var(--color-mesh-2), transparent 45%),
+      radial-gradient(ellipse 70% 50% at 50% 100%, var(--color-mesh-3), transparent 50%);
+  }
+
+  .ao-grid-overlay {
+    background-image:
+      linear-gradient(rgb(15 23 42 / 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(15 23 42 / 0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .ao-glass {
+    background: rgb(255 255 255 / 0.72);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .ao-glass-dark {
+    background: rgb(255 255 255 / 0.06);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .ao-text-gradient {
+    background: linear-gradient(
+      120deg,
+      var(--color-ink-900) 0%,
+      var(--color-clinical-700) 45%,
+      var(--color-clinical-500) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .ao-btn-shine {
+    background-size: 200% 100%;
+    animation: ao-shimmer 4s linear infinite;
+  }
+}
+
+@layer base {
+  html {
+    @apply antialiased;
+    color: var(--color-ink-900);
+    background: var(--color-surface-0);
+    font-family: var(--font-sans);
+  }
+
+  body {
+    @apply min-h-dvh;
+  }
+
+  #root {
+    @apply min-h-dvh;
+  }
+}

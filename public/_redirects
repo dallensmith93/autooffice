@@ -1,0 +1,2 @@
+# Proxy CMS NPI Registry (no browser CORS). Preserves query string.
+/npi-registry https://npiregistry.cms.hhs.gov/api 200

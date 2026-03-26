@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/npi-registry",
+      "destination": "https://npiregistry.cms.hhs.gov/api"
+    }
+  ]
+}
